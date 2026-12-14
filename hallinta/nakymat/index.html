@@ -318,7 +318,7 @@ window.JQ_BRAND = {
     // landing (demo hub)
     "lp.tag": "Demo · simuloitu data", "lp.h1": "Jonolaskurin demo",
     "lp.intro": "Kaikki luvut tulevat simulaattorista, joka esittää kameroita: autot tulevat {w.laneIll}, odottavat, siirtyvät {u.all} ja lähtevät. Demo on yksi tiedosto: simulaatio pyörii omassa selaimessasi, ja tila nollautuu, kun sivu ladataan uudelleen.",
-    "lp.open": "Avaa", "lp.l.front": "Asiakkaan sivu + jonowidget", "lp.l.frontSub": "Esimerkki asiakassivusta, widget heti heron alla", "lp.l.widget": "Widget yksinään", "lp.l.widgetSub": "Kaikki asemat; napauta asemaa nähdäksesi tarkemmin",
+    "lp.open": "Avaa", "lp.l.front": "Tirex-verkkosivu + jonotilanne", "lp.l.frontSub": "Julkinen verkkosivu, jonotilanne etusivulla", "lp.l.widget": "Widget yksinään", "lp.l.widgetSub": "Kaikki asemat; napauta asemaa nähdäksesi tarkemmin",
     "lp.l.single": "Yhden aseman näkymä", "lp.l.singleSub": "Esimerkiksi {station} ({lifts})", "lp.l.admin": "Ylläpito (omistaja)", "lp.l.adminSub": "Yleiskatsaus, asemat, aukioloajat, kamerat, tilastot, tarkkuus ja loki · demo-PIN",
     "lp.staffH": "Henkilöstösivut asemittain", "lp.staffP": "Jokaisella asemalla on oma sivu ja oma PIN. PIN avaa vain oman aseman, joten muiden asemien {u.plPart} ei voi muuttaa vahingossa. PIN-koodit ovat demo-PIN-koodeja.", "lp.demoPin": "demo-PIN",
     "lp.ctl": "Demon ohjaus", "lp.ctlShow": "Näytä ohjaus", "lp.ctlHide": "Piilota ohjaus", "lp.hoursH": "Aukioloajat", "lp.hoursP": "Demotila (oletus) pitää simulaation käynnissä myös iltaisin ja sunnuntaisin, jotta näet live-lukuja. Tuotannossa noudatetaan aukioloaikoja ({hours}). Aukioloajat voi muokata ylläpidossa, ja teksti ”Ehdit vielä tänään” ilmestyy oikeaan aikaan ennen sulkemista. Valitse ”Noudata aukioloaikoja”, jos haluat nähdä suljetun tilan.",
@@ -332,13 +332,6 @@ window.JQ_BRAND = {
     "lp.tip3": "<b>Ylläpito → Aukioloajat:</b> muuta aseman aukioloaikaa. Suljetun tilan näet, kun valitset ”Noudata aukioloaikoja”.",
     "lp.tip4": "<b>Kieli:</b> kaikki näkymät toimivat suomeksi, englanniksi ja ruotsiksi (FI / EN / SV).",
     "lp.tip5": "<b>Nopeus 20×:</b> näet opetteluikkunan päättyvän ja jonojen muuttuvan nopeasti.",
-    // front page (customer site mock)
-    "fp.navLabel": "Päävalikko", "fp.nav.queue": "Jonotilanne", "fp.nav.stations": "Asemat", "fp.nav.how": "Näin se toimii", "fp.menu": "Valikko", "fp.toTop": "{brand}: sivun alkuun",
-    "fp.kicker": "Esimerkkisivu", "fp.cta": "Katso jonotilanne", "fp.point1": "Ei ajanvarausta", "fp.point2": "Jonotilanne päivittyy jatkuvasti", "fp.point3": "Viisi asemaa pääkaupunkiseudulla",
-    "fp.stationsH": "Asemat", "fp.stationsP": "Valitse asema nähdäksesi sen jonotilanteen tai avaa reittiohjeet.", "fp.seeQueue": "Katso jono",
-    "fp.howH": "Näin se toimii", "fp.step1": "Kamera laskee autot", "fp.step1p": "Kamera näkee jonossa olevat autot ja vapaat {u.pl}. Kuvaa ei näytetä eikä tallenneta.",
-    "fp.step2": "Odotus arvioidaan", "fp.step2p": "Arvio perustuu jonon pituuteen ja päivän keskimääräiseen {w.jobWord}aikaan.", "fp.step3": "Valitset aseman", "fp.step3p": "Näet jokaisen aseman tilanteen ennen kuin lähdet ja voit valita hiljaisimman.",
-    "fp.footer": "Esimerkkisivu · kaikki luvut ovat simuloituja", "fp.bar": "Demo · esimerkkisivu, ei oikea sivusto",
     // errors
     "err.range": "Arvon pitää olla {min}–{max}.", "err.lastLift": "Viimeistä {u.part} ei voi pysäyttää. Jos asema on kiinni, ylläpito voi sulkea sen.",
     "err.pinFormat": "PIN-koodissa pitää olla 4–6 numeroa.", "err.pinInUse": "Tämä PIN on jo käytössä.", "err.pinEmpty": "Syötä PIN-koodi.", "err.wrongPin": "Väärä PIN.",
@@ -487,7 +480,7 @@ window.JQ_BRAND = {
     "ad.log.title": "Today's changes", "ad.log.all": "All stations", "ad.log.empty": "No changes today.",
     "lp.tag": "Demo · simulated data", "lp.h1": "Jonolaskuri demo",
     "lp.intro": "All numbers come from a simulator that plays the cameras: cars join {w.laneIll}, wait, move onto a {u.one} and leave. The demo is a single file: the simulation runs in your own browser and resets when the page is reloaded.",
-    "lp.open": "Open", "lp.l.front": "Customer website + queue widget", "lp.l.frontSub": "An example customer page with the widget right below the hero", "lp.l.widget": "Widget on its own", "lp.l.widgetSub": "All stations; tap a station for details",
+    "lp.open": "Open", "lp.l.front": "Tirex website + queue status", "lp.l.frontSub": "The public website, with the queue status on the front page", "lp.l.widget": "Widget on its own", "lp.l.widgetSub": "All stations; tap a station for details",
     "lp.l.single": "Single-station view", "lp.l.singleSub": "For example {station} ({lifts})", "lp.l.admin": "Admin (owner)", "lp.l.adminSub": "Overview, stations, opening hours, cameras, statistics, accuracy and log · demo PIN",
     "lp.staffH": "Staff pages per station", "lp.staffP": "Each station has its own page and PIN. A PIN opens only its own station, so nobody changes another station's {u.many} by mistake. These are demo PINs.", "lp.demoPin": "demo PIN",
     "lp.ctl": "Demo controls", "lp.ctlShow": "Show controls", "lp.ctlHide": "Hide controls", "lp.hoursH": "Opening hours", "lp.hoursP": "Demo mode (the default) keeps the simulation running in the evenings and on Sundays so you can see live numbers. In production, opening hours apply ({hours}). Hours can be edited in admin, and “You can still make it today” appears at the right time before closing. Choose “Follow opening hours” if you want to see the closed state.",
@@ -501,12 +494,6 @@ window.JQ_BRAND = {
     "lp.tip3": "<b>Admin → Opening hours:</b> change a station's hours. To see the closed state, choose “Follow opening hours”.",
     "lp.tip4": "<b>Language:</b> every view works in Finnish, English and Swedish (FI / EN / SV).",
     "lp.tip5": "<b>Speed 20×:</b> watch the learning window finish and the queues change quickly.",
-    "fp.navLabel": "Main menu", "fp.nav.queue": "Queue status", "fp.nav.stations": "Stations", "fp.nav.how": "How it works", "fp.menu": "Menu", "fp.toTop": "{brand}: back to top",
-    "fp.kicker": "Example website", "fp.cta": "See the queue", "fp.point1": "No appointment needed", "fp.point2": "Queue status updates continuously", "fp.point3": "Five stations in the Helsinki area",
-    "fp.stationsH": "Stations", "fp.stationsP": "Pick a station to see its queue or open directions.", "fp.seeQueue": "See the queue",
-    "fp.howH": "How it works", "fp.step1": "A camera counts the cars", "fp.step1p": "The camera sees the cars in line and the free {u.many}. No images are shown or stored.",
-    "fp.step2": "The wait is estimated", "fp.step2p": "The estimate is based on the length of the queue and today's average {w.jobWord} time.", "fp.step3": "You pick a station", "fp.step3p": "You see every station's queue before you leave and can pick the quietest one.",
-    "fp.footer": "Example website · all numbers are simulated", "fp.bar": "Demo · example page, not a real website",
     "err.range": "The value must be {min}–{max}.", "err.lastLift": "You can't pause the last {u.one}. If the station is closed, an admin can close it.",
     "err.pinFormat": "The PIN must be 4–6 digits.", "err.pinInUse": "That PIN is already in use.", "err.pinEmpty": "Enter the PIN.", "err.wrongPin": "Wrong PIN.",
     "err.hoursInvalid": "Check the opening hours.", "err.hoursOrder": function (p, H) { return (p.day != null ? H.wd(p.day, "long") + ": " : "") + "the opening time must be before the closing time."; },
@@ -649,7 +636,7 @@ window.JQ_BRAND = {
     "ad.log.title": "Dagens ändringar", "ad.log.all": "Alla stationer", "ad.log.empty": "Inga ändringar i dag.",
     "lp.tag": "Demo · simulerad data", "lp.h1": "Demo av Jonolaskuri",
     "lp.intro": "Alla siffror kommer från en simulator som spelar kamerorna: bilar ställer sig i {w.laneIll}, väntar, kör upp på en {u.one} och åker. Demon är en enda fil: simuleringen körs i din egen webbläsare och nollställs när sidan laddas om.",
-    "lp.open": "Öppna", "lp.l.front": "Kundens webbplats + köwidget", "lp.l.frontSub": "En exempelsida med widgeten direkt under toppbilden", "lp.l.widget": "Widgeten för sig", "lp.l.widgetSub": "Alla stationer; tryck på en station för mer information",
+    "lp.open": "Öppna", "lp.l.front": "Tirex webbplats + kösituation", "lp.l.frontSub": "Den offentliga webbplatsen, med kösituationen på startsidan", "lp.l.widget": "Widgeten för sig", "lp.l.widgetSub": "Alla stationer; tryck på en station för mer information",
     "lp.l.single": "Vy för en station", "lp.l.singleSub": "Till exempel {station} ({lifts})", "lp.l.admin": "Administration (ägare)", "lp.l.adminSub": "Översikt, stationer, öppettider, kameror, statistik, precision och logg · demo-PIN",
     "lp.staffH": "Personalsidor per station", "lp.staffP": "Varje station har en egen sida och PIN-kod. En PIN-kod öppnar bara sin egen station, så ingen ändrar en annan stations {u.many} av misstag. Det här är demo-PIN-koder.", "lp.demoPin": "demo-PIN",
     "lp.ctl": "Demostyrning", "lp.ctlShow": "Visa styrning", "lp.ctlHide": "Dölj styrning", "lp.hoursH": "Öppettider", "lp.hoursP": "Demoläge (standard) håller simuleringen igång även på kvällar och söndagar så att du ser live-siffror. I produktion gäller öppettiderna ({hours}). Tiderna kan ändras i administrationen, och texten “Du hinner ännu i dag” syns i rätt tid före stängning. Välj “Följ öppettiderna” om du vill se det stängda läget.",
@@ -663,12 +650,6 @@ window.JQ_BRAND = {
     "lp.tip3": "<b>Administration → Öppettider:</b> ändra en stations öppettider. Det stängda läget ser du när du väljer “Följ öppettiderna”.",
     "lp.tip4": "<b>Språk:</b> alla vyer fungerar på finska, engelska och svenska (FI / EN / SV).",
     "lp.tip5": "<b>Hastighet 20×:</b> se inlärningsfönstret bli klart och köerna ändras snabbt.",
-    "fp.navLabel": "Huvudmeny", "fp.nav.queue": "Kösituation", "fp.nav.stations": "Stationer", "fp.nav.how": "Så fungerar det", "fp.menu": "Meny", "fp.toTop": "{brand}: till början av sidan",
-    "fp.kicker": "Exempelsida", "fp.cta": "Se kön", "fp.point1": "Ingen tidsbokning", "fp.point2": "Kösituationen uppdateras hela tiden", "fp.point3": "Fem stationer i huvudstadsregionen",
-    "fp.stationsH": "Stationer", "fp.stationsP": "Välj en station för att se kön eller öppna vägbeskrivningen.", "fp.seeQueue": "Se kön",
-    "fp.howH": "Så fungerar det", "fp.step1": "En kamera räknar bilarna", "fp.step1p": "Kameran ser bilarna i kön och de lediga {u.defMany}. Ingen bild visas eller sparas.",
-    "fp.step2": "Väntetiden uppskattas", "fp.step2p": "Uppskattningen bygger på köns längd och dagens genomsnittliga tid per {w.jobWord}.", "fp.step3": "Du väljer station", "fp.step3p": "Du ser läget vid varje station innan du åker och kan välja den lugnaste.",
-    "fp.footer": "Exempelsida · alla siffror är simulerade", "fp.bar": "Demo · exempelsida, inte en riktig webbplats",
     "err.range": "Värdet ska vara {min}–{max}.", "err.lastLift": "Den sista {u.def} kan inte pausas. Om stationen är stängd kan administratören stänga den.",
     "err.pinFormat": "PIN-koden ska ha 4–6 siffror.", "err.pinInUse": "PIN-koden används redan.", "err.pinEmpty": "Ange PIN-koden.", "err.wrongPin": "Fel PIN-kod.",
     "err.hoursInvalid": "Kontrollera öppettiderna.", "err.hoursOrder": function (p, H) { return (p.day != null ? cap(H.wd(p.day, "long")) + ": " : "") + "öppningstiden måste vara före stängningstiden."; },
@@ -1049,79 +1030,6 @@ window.JQ_BRAND = {
 }
 </style>
 <style>html, body { margin: 0; background: #0F0F0F; } .view[hidden] { display: none !important; }</style>
-<style>:where(#v-etusivu) {
-/* Example customer homepage for the demo (generic look, brand colours from brand.js). */
-* { box-sizing: border-box; }
-& { margin: 0; padding: 0; }
-& { background: #0F0F0F; color: #DADADA; font: 400 16px/1.55 'Roboto', sans-serif; }
-:focus-visible { outline: 3px solid #9CC3FF; outline-offset: 2px; }
-.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-a { color: var(--jq-brand-lite, #6F9BD6); }
-.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 20px; padding: 12px 32px;
-  background: linear-gradient(to bottom, rgba(8,8,8,.94), rgba(8,8,8,.6) 75%, rgba(8,8,8,0)); }
-.site-logo { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer; border-radius: 6px; }
-.site-nav { margin-left: auto; }
-.site-nav ul { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
-.site-nav button { background: none; border: 0; color: #fff; font: 400 14px 'Oswald', sans-serif; letter-spacing: 1.4px; text-transform: uppercase; min-height: 44px; padding: 0 12px; cursor: pointer; border-radius: 6px; white-space: nowrap; }
-.site-nav button:hover { background: rgba(255,255,255,.08); }
-.site-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.site-langs button { min-width: 44px; min-height: 44px; padding: 0 8px; background: rgba(0,0,0,.35); border: 1px solid #555; border-radius: 8px; color: #fff; font: 500 14px 'Roboto', sans-serif; cursor: pointer; }
-.site-langs button[aria-pressed="true"] { background: var(--jq-brand, #1E4E8C); border-color: var(--jq-brand-lite, #6F9BD6); }
-.jq-langswitch.site-langs { display: inline-flex; gap: 4px; }
-.menu-toggle { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; background: rgba(0,0,0,.35); border: 1px solid #555; border-radius: 8px; cursor: pointer; padding: 0; }
-.menu-toggle .bars { display: grid; gap: 5px; } .menu-toggle .bars i { display: block; width: 22px; height: 2px; background: #fff; transition: transform .2s, opacity .2s; }
-.menu-toggle[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.menu-toggle[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
-.menu-toggle[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; padding: 140px 32px 56px;
-  background: radial-gradient(120% 90% at 80% 10%, rgba(var(--jq-brand-rgb, 30, 78, 140), .55), transparent 60%), linear-gradient(160deg, #1A1F27 0%, #0F0F0F 70%); }
-.hero-inner { max-width: 1100px; width: 100%; margin: 0 auto; }
-.hero-kicker { font: 400 13px 'Oswald', sans-serif; letter-spacing: 2.4px; text-transform: uppercase; color: #C9DCFF; margin: 0 0 10px; }
-.hero h1 { font: 700 clamp(36px, 6vw, 64px)/1.02 'Oswald', sans-serif; text-transform: uppercase; color: #fff; margin: 0 0 14px; max-width: 16ch; letter-spacing: .01em; }
-.hero-sub { font-size: 19px; color: #E4E4E4; max-width: 46ch; margin: 0 0 22px; }
-.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid var(--jq-brand-lite, #6F9BD6); background: var(--jq-brand, #1E4E8C); color: #fff;
-  font: 500 15px 'Oswald', sans-serif; letter-spacing: 1.8px; text-transform: uppercase; cursor: pointer; }
-.btn-cta:hover { background: #2A5FA6; }
-.hero-points { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 0; padding: 0; color: #D6D6D6; font-size: 15px; }
-.hero-points li::before { content: "✓"; color: #86D9A2; margin-right: 8px; }
-.queue-section { max-width: 1100px; margin: -28px auto 0; padding: 0 24px; position: relative; z-index: 2; }
-.queue-section:focus, .section:focus { outline: none; }
-.section { max-width: 1100px; margin: 0 auto; padding: 56px 24px 8px; }
-.section h2 { font: 700 30px/1.1 'Oswald', sans-serif; text-transform: uppercase; color: #fff; margin: 0 0 8px; letter-spacing: .02em; }
-.section-lead { color: #BDBDBD; margin: 0 0 18px; }
-.station-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.station-card { background: #171717; border: 1px solid #2C2C2C; border-top: 3px solid var(--jq-brand, #1E4E8C); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-.station-card h3 { font: 700 22px 'Oswald', sans-serif; text-transform: uppercase; color: #fff; margin: 0 0 2px; }
-.station-card p { margin: 0; font-size: 15px; } .station-card .addr { color: #E4E4E4; } .station-card .hrs, .station-card .lifts { color: #B8B8B8; font-size: 14px; }
-.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
-.btn-sm { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #555; color: #fff; text-decoration: none; font: 500 14px 'Roboto', sans-serif; }
-.btn-sm:hover { border-color: #888; color: #fff; }
-.btn-sm--solid { background: var(--jq-brand, #1E4E8C); border-color: var(--jq-brand-lite, #6F9BD6); }
-.steps { list-style: none; counter-reset: s; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.steps li { counter-increment: s; background: #171717; border: 1px solid #2C2C2C; border-radius: 10px; padding: 16px 16px 16px 60px; position: relative; }
-.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--jq-brand, #1E4E8C); color: #fff; font: 700 17px/32px 'Oswald', sans-serif; text-align: center; }
-.steps b { display: block; color: #fff; font-weight: 500; margin-bottom: 4px; } .steps span { color: #BDBDBD; font-size: 15px; }
-.site-footer { margin-top: 64px; border-top: 1px solid #262626; padding: 28px 24px 36px; }
-.site-footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: #B8B8B8; font-size: 14px; }
-.site-footer-inner p { margin: 0; }
-@media (max-width: 860px) {
-  .site-header { padding: 10px 14px; gap: 10px; }
-  .menu-toggle { display: inline-flex; }
-  .site-tools { margin-left: auto; }
-  .site-nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; background: #121212; border-bottom: 1px solid #333; display: none; }
-  .site-nav.open { display: block; }
-  .site-nav ul { flex-direction: column; padding: 6px 10px 10px; }
-  .site-nav button { width: 100%; text-align: left; min-height: 48px; }
-  .hero { min-height: 420px; padding: 110px 16px 48px; }
-  .hero-sub { font-size: 17px; }
-  .queue-section { padding: 0 10px; margin-top: -20px; }
-  .section { padding: 44px 16px 4px; }
-}
-@media (max-width: 420px) { .site-langs button { min-width: 44px; padding: 0 4px; } .site-tools { gap: 6px; } .jq-wordmark-name { font-size: 18px !important; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .menu-toggle .bars i { transition: none; } }
-
-}</style>
 <style>/* Jonolaskuri queue widget. Scoped to .jq; brand colours from brand.js CSS variables.
    Contrast >= 4.5:1 for all text, tap targets >= 44 px, visible focus, reduced motion respected. */
 .jq { --b: var(--jq-brand, #1E4E8C); --b2: var(--jq-brand-lite, #6F9BD6); --bg: #121212; --card: #181818; --line: #2C2C2C; --text: #E4E4E4; --muted: #B8B8B8;
@@ -1767,55 +1675,6 @@ body.pn-noscroll { overflow: hidden; }
   </main>
   
 </div>
-<div class="view" id="v-etusivu" hidden>
-  <header class="site-header">
-    <button type="button" class="site-logo" data-scroll="top" data-jq-brand-logo></button>
-    <nav class="site-nav" id="fp-nav" aria-label="">
-      <ul>
-        <li><button type="button" data-scroll="fp-queue" data-i="fp.nav.queue"></button></li>
-        <li><button type="button" data-scroll="fp-stations" data-i="fp.nav.stations"></button></li>
-        <li><button type="button" data-scroll="fp-how" data-i="fp.nav.how"></button></li>
-      </ul>
-    </nav>
-    <div class="site-tools">
-      <div id="fp-langs"></div>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="fp-nav" id="fp-menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr" data-i="fp.menu"></span></button>
-    </div>
-  </header>
-
-  <main id="fp-main">
-  <section class="hero" aria-labelledby="fp-h1">
-    <div class="hero-inner">
-      <p class="hero-kicker" data-i="fp.kicker"></p>
-      <h1 id="fp-h1" data-w="heroTitle"></h1>
-      <p class="hero-sub" data-w="heroSub"></p>
-      <div class="hero-ctas"><button type="button" class="btn-cta" data-scroll="fp-queue"><span data-i="fp.cta"></span> <span aria-hidden="true">↓</span></button></div>
-      <ul class="hero-points"><li data-i="fp.point1"></li><li data-i="fp.point2"></li><li data-i="fp.point3"></li></ul>
-    </div>
-  </section>
-
-  <section class="queue-section" id="fp-queue" tabindex="-1" aria-label="">
-    <div data-jq-widget data-mode="all"></div>
-  </section>
-
-  <section class="section" id="fp-stations" tabindex="-1" aria-labelledby="fp-st-h">
-    <h2 id="fp-st-h" data-i="fp.stationsH"></h2>
-    <p class="section-lead" data-i="fp.stationsP"></p>
-    <ul class="station-cards" id="fp-cards"></ul>
-  </section>
-
-  <section class="section" id="fp-how" tabindex="-1" aria-labelledby="fp-how-h">
-    <h2 id="fp-how-h" data-i="fp.howH"></h2>
-    <ol class="steps"><li><b data-i="fp.step1"></b><span data-i="fp.step1p"></span></li><li><b data-i="fp.step2"></b><span data-i="fp.step2p"></span></li><li><b data-i="fp.step3"></b><span data-i="fp.step3p"></span></li></ol>
-  </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner"><div data-jq-brand-logo></div><p data-i="fp.footer"></p></div>
-  </footer>
-  <div class="demo-bar"><a href="#/" data-i="demo.backArrow"></a><span data-i="fp.bar"></span></div>
-  
-</div>
 <div class="view" id="v-widget" hidden><h1 class="jq-sr" id="wv-h1"></h1><main class="stage" id="stage" style="max-width:960px;margin:0 auto;padding:16px 12px 64px;min-height:calc(100vh - 44px)"><div id="w"></div></main><div class="demo-bar"><a href="#/" id="wv-back"></a><span id="wv-text"></span></div></div>
 <div class="view" id="v-staff" hidden>
   <main class="pn-page" id="st-page">
@@ -2217,7 +2076,7 @@ window.PN = (function () {
       $("lp-tag").textContent = t("lp.tag"); $("lp-h1").textContent = t("lp.h1"); $("lp-intro").textContent = t("lp.intro");
       $("lp-open-h").textContent = t("lp.open"); $("lp-staff-h").textContent = t("lp.staffH"); $("lp-staff-p").textContent = t("lp.staffP");
       var first = JQ.brand.stations[0];
-      $("lp-links").innerHTML = [[JQ.href("/etusivu"), t("lp.l.front"), t("lp.l.frontSub")], [JQ.href("/widget"), t("lp.l.widget"), t("lp.l.widgetSub")],
+      $("lp-links").innerHTML = [["../../", t("lp.l.front"), t("lp.l.frontSub")], [JQ.href("/widget"), t("lp.l.widget"), t("lp.l.widgetSub")],
         [JQ.href("/widget?site=" + first.id), t("lp.l.single"), t("lp.l.singleSub", { station: first.name, lifts: JQ.unit(first.lifts) })],
         [JQ.href("/admin"), t("lp.l.admin"), E(t("lp.l.adminSub")) + ' <span class="pin">' + E(JQ.brand.adminPin) + "</span>"]]
         .map(function (l) { return '<a class="link" href="' + l[0] + '"><span><b>' + E(l[1]) + "</b><small>" + (l[2].indexOf("<span") >= 0 ? l[2] : E(l[2])) + '</small></span><span class="chev" aria-hidden="true">›</span></a>'; }).join("");
@@ -3049,42 +2908,6 @@ window.PN = (function () {
     window.JQAdminTab = setTab; window.JQAdminSub = setSub; window.JQAdminInit = function () { setTitle(); if (token) load(); };
     texts(); show();
   })();
-  </script><script>
-  (function () {
-    var root = document.getElementById("v-etusivu") || document.body, E = JQ.esc, t = function (k, p) { return JQ.t(k, p); };
-    var q = function (s) { return root.querySelectorAll(s); }, live = {}, liveAt = 0;
-    function refresh() { if (Date.now() - liveAt < 20000) return; liveAt = Date.now(); fetch("/v1/sites", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { d.sites.forEach(function (x) { live[x.id] = x; }); texts(true); }, function () {}); }
-    function mapsUrl(s) { var e = encodeURIComponent(s.lat + "," + s.lng); if (/iPad|iPhone|iPod/.test(navigator.userAgent)) return "maps://?daddr=" + e; return "https://www.google.com/maps/dir/?api=1&destination=" + e; }
-    function texts(fromLive) {
-      if (!fromLive) refresh();
-      Array.prototype.forEach.call(q("[data-i]"), function (el) { el.textContent = t(el.getAttribute("data-i")); });
-      Array.prototype.forEach.call(q("[data-w]"), function (el) { el.textContent = JQ.w(el.getAttribute("data-w")); });
-      root.querySelector("#fp-nav").setAttribute("aria-label", t("fp.navLabel"));
-      root.querySelector("#fp-queue").setAttribute("aria-label", t("fp.nav.queue"));
-      root.querySelector(".site-logo").setAttribute("aria-label", t("fp.toTop", { brand: JQ.brand.name }));
-      root.querySelector("#fp-langs").innerHTML = JQ.langSwitch("site-langs");
-      root.querySelector("#fp-cards").innerHTML = JQ.brand.stations.map(function (s) {
-        var lv = live[s.id] || {};
-        return '<li class="station-card"><h3>' + E(s.name) + '</h3><p class="addr">' + E(s.address) + '</p><p class="hrs">' + E(JQ.hoursText(lv.hours || JQ.brand.hours)) + '</p><p class="lifts">' + E(JQ.unit(lv.max_lifts || s.lifts)) + "</p>" +
-          '<div class="card-actions"><a class="btn-sm btn-sm--solid" href="' + JQ.href("/widget?site=" + s.id) + '">' + E(t("fp.seeQueue")) + '</a><a class="btn-sm" href="' + mapsUrl(s) + '" target="_blank" rel="noopener">' + E(t("wg.drive")) + '<span class="sr"> ' + E(t("wg.newTab")) + "</span></a></div></li>";
-      }).join("");
-      if (location.hash.indexOf("#/etusivu") === 0 || location.pathname.indexOf("etusivu") >= 0) document.title = JQ.w("heroTitle") + " · " + JQ.brand.name;
-    }
-    var menu = root.querySelector("#fp-menu"), nav = root.querySelector("#fp-nav");
-    function setMenu(open) { menu.setAttribute("aria-expanded", open); nav.classList.toggle("open", open); }
-    menu.addEventListener("click", function () { setMenu(menu.getAttribute("aria-expanded") !== "true"); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") { setMenu(false); menu.focus(); } });
-    document.addEventListener("click", function (e) { if (menu.getAttribute("aria-expanded") === "true" && !e.target.closest(".site-header")) setMenu(false); });
-    root.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-scroll]"); if (!b) return;
-      var id = b.getAttribute("data-scroll"); setMenu(false);
-      if (id === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      var el = root.querySelector("#" + id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus({ preventScroll: true }); }
-    });
-    window.addEventListener("hashchange", function () { setMenu(false); });
-    JQ.onLang(texts); texts();
-    window.JQFrontInit = function () { liveAt = 0; texts(); };
-  })();
   </script>
 <script>window.TIREX={"lang": "fi", "local": true, "stations": [{"id": "olari", "name": "Olari", "lat": 60.1703016, "lng": 24.7470786, "url": "../../toimipisteet/olari/"}, {"id": "puotila", "name": "Puotila", "lat": 60.2077104, "lng": 25.1054855, "url": "../../toimipisteet/puotila/"}, {"id": "kannelmaki", "name": "Kannelmäki", "lat": 60.2378889, "lng": 24.8891307, "url": "../../toimipisteet/kannelmaki/"}, {"id": "ala-tikkurila", "name": "Ala-Tikkurila", "lat": 60.2834908, "lng": 25.0305763, "url": "../../toimipisteet/ala-tikkurila/"}, {"id": "jarvenpaa", "name": "Järvenpää", "lat": 60.4982728, "lng": 25.0899454, "url": "../../toimipisteet/jarvenpaa/"}]};try{window.TIREX.lang=JQ.lang||"fi";}catch(e){}</script>
 <script src="../../assets/queue.js"></script>
@@ -3124,7 +2947,7 @@ window.PN = (function () {
 </script>
 <script>
 (function () {
-  var views = { "/": "v-landing", "/etusivu": "v-etusivu", "/widget": "v-widget", "/admin": "v-admin" }, cur = null, curQ = "";
+  var views = { "/": "v-landing", "/widget": "v-widget", "/admin": "v-admin" }, cur = null, curQ = "";
   function aliasRedirect(path, q) {
     var m = path.match(/^\/staff\/([a-z-]+)$/), st;
     if (m && !JQ.station(m[1]) && (st = JQ.stationByAlias(m[1]))) { location.replace("#/staff/" + st.id); return true; }
@@ -3135,6 +2958,7 @@ window.PN = (function () {
     var h = location.hash || "#/";
     if (h.indexOf("#/") !== 0) { if (!cur) show("/", ""); return; }
     var p = h.slice(1).split("?"), path = p[0].replace(/\/+$/, "") || "/";
+    if (path === "/etusivu" || path.indexOf("/etusivu/") === 0) { location.replace("../../"); return; }
     if (aliasRedirect(path, p[1] || "")) return;
     show(path, p[1] || ""); window.scrollTo(0, 0);
   }
@@ -3158,7 +2982,6 @@ window.PN = (function () {
     }
     if (id === "v-staff" && window.JQStaffInit) window.JQStaffInit();
     if (id === "v-admin" && window.JQAdminInit) window.JQAdminInit();
-    if (id === "v-etusivu" && window.JQFrontInit) window.JQFrontInit();
     title();
     if (id === "v-404") document.getElementById("nf-h").focus();
   }
