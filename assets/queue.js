@@ -1,10 +1,12 @@
-/* Tirex – Jonotilanne board (concept). ALL QUEUE NUMBERS ARE SIMULATED (demo).
+/* Tirex – Jonotilanne board. ONE shared component: the website and the demo's staff/admin views
+   (/hallinta/nakymat/) both load this file and /assets/queue.css. ALL QUEUE NUMBERS ARE SIMULATED (demo).
+   window.TIREX = { lang, stations[], local? }  – local:true reads the in-page demo backend (/v1/sites) directly.
    Logic adapted from the Jonolaskuri demo widget: 15-min wait buckets, closed state,
    "Arvio ei saatavilla" when data is stale. Styled as a plain departure-board list. */
 (function(){
   var T=window.TIREX; if(!T) return;
   var L=T.lang||"fi";
-  var S={
+  var DICT={
    fi:{title:"Jonotilanne",live:"Live",upd:"päivitetty klo ",foot:"Demo – simuloitu jonotilanne",
      noQ:"Ei jonoa",under:"alle 15",over:"yli 1",min:"min",h:"h",short:"Lyhin jono",open:"Auki ",closed:"Suljettu",season:"Aukeaa keväällä 2027",
      na:"Ei arviota",naSub:"Arvio ei saatavilla – tieto ei ole ajan tasalla",soon:"Sulkeutuu ",cars:function(n){return n===0?"ei autoja jonossa":n===1?"1 auto jonossa":n+" autoa jonossa";},
@@ -17,7 +19,8 @@
      noQ:"Ingen kö",under:"under 15",over:"över 1",min:"min",h:"h",short:"Kortast kö",open:"Öppet ",closed:"Stängt",season:"Öppnar våren 2027",
      na:"Ingen uppskattning",naSub:"Uppskattning ej tillgänglig – data är inte aktuell",soon:"Stänger ",cars:function(n){return n===0?"inga bilar i kö":n===1?"1 bil i kö":n+" bilar i kö";},
      near:"Närmast först",nearOn:"Vanlig ordning",locFail:"Positionen är inte tillgänglig.",wait:"Beräknad väntetid",days:["sön","mån","tis","ons","tor","fre","lör"],opens:"Öppnar ",closedToday:"Stängt i dag"}
-  }[L];
+  };
+  var S=DICT[L]||DICT.fi;
   var MODE=new URLSearchParams(location.search).get("tila"); // demo switch: suljettu | vanha
   var SEASON_CLOSED=true; // current site: closed for the autumn, back in spring 2027
   var HOURS={1:[540,1080],2:[540,1080],3:[540,1080],4:[540,1080],5:[540,1080],6:[600,960]};
@@ -31,7 +34,7 @@
   // Shared demo state: when the staff/admin demo is open in another tab of the same browser it broadcasts
   // its simulated /v1/sites snapshot; the board then shows that same state (pauses, counts). Else: own simulation.
   var SHARED=null,SHARED_AT=0,BC=null;
-  try{ if("BroadcastChannel" in window){ BC=new BroadcastChannel("tirex-jonolaskuri-demo");
+  try{ if(!T.local&&"BroadcastChannel" in window){ BC=new BroadcastChannel("tirex-jonolaskuri-demo");
     BC.onmessage=function(e){var m=e.data; if(m&&m.type==="sites"&&m.data&&m.data.sites){SHARED=m.data;SHARED_AT=Date.now();var k=sig();if(k!==LAST){run();}}};
     BC.postMessage({type:"ping"}); } }catch(e){}
   var LAST="";
@@ -97,8 +100,13 @@
     (function f(t){var k=Math.min(1,(t-t0)/500); n.textContent=Math.round(a+(b-a)*k); if(k<1) requestAnimationFrame(f);})(t0); n.textContent=a;}); }
   function remember(){ T.stations.forEach(function(st){var s=state(st.id); PREV[st.id]={v:s.v,cars:s.cars,open:s.open,stale:s.stale};}); }
   function run(){LAST=sig();document.querySelectorAll("[data-queue]").forEach(function(el){var id=el.getAttribute("data-queue");if(id==="all")renderAll(el);else renderOne(el,id);});countUp();remember();}
+  if(T.local){ // demo staff/admin views: same simulation as the page, read straight from the in-page backend
+    var poll=function(){ fetch(T.api||"/v1/sites").then(function(r){return r.json();}).then(function(d){ if(d&&d.sites){SHARED=d;SHARED_AT=Date.now(); if(sig()!==LAST) run();} }).catch(function(){}); };
+    setInterval(poll,2000); poll();
+  }
   run(); setInterval(function(){if(!document.hidden)run();},10000);
   setInterval(function(){ if(SHARED&&Date.now()-SHARED_AT>=10000){SHARED=null;run();} },5000);
+  window.TirexQueue={run:run,refresh:function(){ if(T.local&&typeof poll==="function") poll(); else run(); },setLang:function(l){ if(DICT[l]){L=l;T.lang=l;S=DICT[l];run();} }};
   var bar=document.querySelector(".actbar"),qs=document.querySelectorAll("[data-queue]");
   if(bar&&qs.length&&"IntersectionObserver" in window){var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});bar.classList.toggle("is-away",vis.size>0);},{threshold:0.01});qs.forEach(function(q){io.observe(q);});}
 })();

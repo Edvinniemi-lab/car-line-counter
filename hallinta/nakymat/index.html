@@ -1703,16 +1703,22 @@ body.pn-noscroll { overflow: hidden; }
 
 </style>
 <style>@media (min-width: 721px) { #stage { padding: 48px 40px 80px !important; } }</style>
+<script>/* the old generic demo front page is replaced by the real Tirex website */if((location.hash||"").indexOf("#/etusivu")===0)location.replace("../../");</script>
+<link rel="stylesheet" href="../../assets/queue.css">
+<link rel="stylesheet" href="../../assets/hallinta.css">
 <style>/* demo-only notice inside staff and admin views */
-.hl-demo{position:sticky;top:0;z-index:90;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#2A2D33;color:#C9CDD3;border-bottom:1px solid #3A3E46;font:400 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:0 12px}
+.hl-demo{position:sticky;top:0;z-index:90;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;background:#2A2D33;color:#C9CDD3;border-bottom:1px solid #3A3E46;font:400 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:0 16px}
 .hl-demo[hidden]{display:none}
 .hl-demo b{font-weight:600;color:#E8EAED;border:1px solid #8A909A;padding:1px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.hl-demo span{padding:6px 0}
 .hl-demo a{color:#E8EAED;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.hl-demo .hl-links{display:flex;gap:16px;margin-left:auto}
 .hl-demo a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media (max-width:600px){.hl-demo{position:relative;gap:0 12px;padding:4px 16px}.hl-demo span{padding:4px 0}.hl-demo .hl-links{margin-left:0;gap:18px}}
 </style>
 </head>
 <body>
-<div class="hl-demo" id="hl-demo" hidden><b>Vain demo</b><span>Ei osa julkista verkkosivua – vain demon helpottamiseksi.</span><a href="../">← Demovalikko</a><a href="../../">← Verkkosivu</a></div>
+<div class="hl-demo" id="hl-demo" hidden><b>Vain demo</b><span>Ei osa julkista verkkosivua – vain demon helpottamiseksi.</span><span class="hl-links"><a href="../">← Demovalikko</a><a href="../../">← Verkkosivu</a></span></div>
 
 <div class="view" id="v-landing" hidden>
   <main class="wrap">
@@ -3080,6 +3086,42 @@ window.PN = (function () {
     window.JQFrontInit = function () { liveAt = 0; texts(); };
   })();
   </script>
+<script>window.TIREX={"lang": "fi", "local": true, "stations": [{"id": "olari", "name": "Olari", "lat": 60.1703016, "lng": 24.7470786, "url": "../../toimipisteet/olari/"}, {"id": "puotila", "name": "Puotila", "lat": 60.2077104, "lng": 25.1054855, "url": "../../toimipisteet/puotila/"}, {"id": "kannelmaki", "name": "Kannelmäki", "lat": 60.2378889, "lng": 24.8891307, "url": "../../toimipisteet/kannelmaki/"}, {"id": "ala-tikkurila", "name": "Ala-Tikkurila", "lat": 60.2834908, "lng": 25.0305763, "url": "../../toimipisteet/ala-tikkurila/"}, {"id": "jarvenpaa", "name": "Järvenpää", "lat": 60.4982728, "lng": 25.0899454, "url": "../../toimipisteet/jarvenpaa/"}]};try{window.TIREX.lang=JQ.lang||"fi";}catch(e){}</script>
+<script src="../../assets/queue.js"></script>
+<script>/* one queue component everywhere: the demo's widget view, the staff "customers see" panel and the admin overview
+   render the website's board (assets/queue.js + queue.css) from the same in-page simulation */
+(function(){
+  var TQ=window.TirexQueue; if(!TQ) return;
+  var CAP={fi:"Asiakkaat näkevät nyt",en:"What customers see now",sv:"Det här ser kunderna nu"};
+  var VCAP={fi:"Asiakkaan näkymä – sama jonotilanne kuin verkkosivulla",en:"Customer view – the same queue board as on the website",sv:"Kundvy – samma kötavla som på webbplatsen"};
+  var AH={fi:"Verkkosivun jonotilanne",en:"Queue on the website",sv:"Kön på webbplatsen"};
+  function L(){return (window.JQ&&JQ.lang)||"fi";}
+  window.JQWidgetBoot=function(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-jq-widget]"),function(el){
+      var site=(el.getAttribute("data-site")||"").replace(/[^a-z-]/g,""), one=el.getAttribute("data-mode")==="single"&&site;
+      var b=document.createElement("div"); b.className="board"; b.setAttribute("aria-live","polite"); b.setAttribute("data-queue",one?site:"all"); b.setAttribute("data-h","h2");
+      var w=document.createElement("div"); w.className="tq-stage"+(one?" tq-stage--one":""); w.innerHTML='<p class="tq-cap" data-tqcap="v"></p>'; w.appendChild(b);
+      el.parentNode.replaceChild(w,el);
+    });
+    caps(); TQ.run();
+  };
+  // staff page: the customer line becomes the website board for that station (kept as one node across re-renders)
+  var cust=document.createElement("div"); cust.className="tq-cust";
+  cust.innerHTML='<p class="tq-cust-h" data-tqcap="c"></p><div class="board" data-queue="olari" data-h="h3" aria-live="polite"></div>';
+  function staffSite(){var m=(location.hash||"").match(/^#\/staff\/([a-z-]+)/);return m?m[1]:null;}
+  function place(){ var root=document.getElementById("st-site"); if(!root) return; var p=root.querySelector(".pn-cust"); var id=staffSite(); var dirty=false;
+    if(p&&p.parentNode){p.parentNode.replaceChild(cust,p); dirty=true;}
+    if(id){var bd=cust.querySelector(".board"); if(bd.getAttribute("data-queue")!==id){bd.setAttribute("data-queue",id);bd.innerHTML="";dirty=true;}}
+    if(dirty&&cust.isConnected){ TQ.run(); if(TQ.refresh) TQ.refresh(); } }
+  var st=document.getElementById("st-site"); if(st&&"MutationObserver" in window) new MutationObserver(place).observe(st,{childList:true});
+  // admin overview: the live board under the table
+  var ov=document.getElementById("ad-overview");
+  if(ov){var a=document.createElement("section"); a.className="tq-admin"; a.innerHTML='<h2 class="pn-h2" data-tqcap="a"></h2><div class="board" data-queue="all" data-h="h3" aria-live="polite"></div>'; ov.parentNode.insertBefore(a,ov.nextSibling);}
+  function caps(){ var l=L(); Array.prototype.forEach.call(document.querySelectorAll("[data-tqcap]"),function(e){var k=e.getAttribute("data-tqcap");e.textContent=(k==="v"?VCAP:k==="c"?CAP:AH)[l]||"";}); }
+  if(window.JQ&&JQ.onLang) JQ.onLang(function(){caps();TQ.setLang(L());});
+  caps(); TQ.setLang(L()); window.addEventListener("hashchange",place);
+})();
+</script>
 <script>
 (function () {
   var views = { "/": "v-landing", "/etusivu": "v-etusivu", "/widget": "v-widget", "/admin": "v-admin" }, cur = null, curQ = "";
